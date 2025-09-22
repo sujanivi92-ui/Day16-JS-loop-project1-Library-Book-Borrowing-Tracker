@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Book Borrowing Tracker</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+ 
+<div class="container mx-auto py-10">
+<h2 class="text-3xl font-bold text-center mb-8">📚 Library Book Borrowing Tracker</h2>
+ 
+  <div class="bg-white shadow p-6 rounded">
+<button class="bg-blue-600 text-white px-4 py-2 rounded w-full" onclick="trackLibrary()">Generate Report</button>
+</div>
+ 
+  <div class="bg-white shadow p-6 rounded mt-6">
+<h3 class="text-xl font-semibold mb-4">📋 Report Summary</h3>
+<div id="report" class="text-gray-700"></div>
+</div>
+</div>
+ 
+<script>
+
+function trackLibrary() {
+
+  const user = {
+
+    name: "Ravi",
+
+    maxBooksAllowed: 3
+
+  };
+ 
+  const borrowedBooks = [
+
+    { title: "1984", author: "George Orwell", dueDate: "2025-09-20", returned: false, overdueDays: 3 },
+
+    { title: "The Alchemist", author: "Paulo Coelho", dueDate: "2025-09-25", returned: false, overdueDays: 0 },
+
+    { title: "Dune", author: "Frank Herbert", dueDate: "2025-09-18", returned: true, overdueDays: 5 },
+
+    { title: "Sapiens", author: "Yuval Noah Harari", dueDate: "2025-09-28", returned: false, overdueDays: 0 }
+
+  ];
+ 
+  const categories = ["Fiction", "Non-fiction", "Sci-Fi", "Biography"];
+ 
+  let output = `<p class="font-semibold">User: ${user.name}</p>`;
+ 
+  // 1. for loop → Display all borrowed books
+
+  output += "<h4 class='font-semibold mt-4'>Borrowed Books:</h4><ul class='list-disc ml-6'>";
+
+  for (let i = 0; i < borrowedBooks.length; i++) {
+
+    output += `<li>${borrowedBooks[i].title}</li>`;
+
+  }
+
+  output += "</ul>";
+ 
+  // 2. while loop → Count overdue days until returned
+
+  output += "<h4 class='font-semibold mt-4'>Overdue Status:</h4><ul class='list-disc ml-6'>";
+
+  for (let book of borrowedBooks) {
+
+    if (book.returned) continue; // 6. continue → skip returned books
+
+    let days = book.overdueDays;
+
+    let counter = 0;
+
+    while (counter < days) {
+
+      counter++;
+
+    }
+
+    output += `<li>${book.title} - Overdue Days: ${days}</li>`;
+
+  }
+
+  output += "</ul>";
+ 
+  // 3. do...while → Ensure fine message printed at least once
+
+  output += "<h4 class='font-semibold mt-4'>Fine Information:</h4><ul class='list-disc ml-6'>";
+
+  for (let book of borrowedBooks) {
+
+    let fine = book.overdueDays * 10; // ₹10 per overdue day
+
+    let printed = false;
+
+    do {
+
+      output += `<li>${book.title} - Fine: ₹${fine}</li>`;
+
+      printed = true;
+
+    } while (!printed);
+
+  }
+
+  output += "</ul>";
+ 
+  // 4. for...in loop → Display all details of each book
+
+  output += "<h4 class='font-semibold mt-4'>Book Details:</h4>";
+
+  for (let book of borrowedBooks) {
+
+    output += "<ul class='list-disc ml-6 mb-2'>";
+
+    for (let prop in book) {
+
+      output += `<li>${prop}: ${book[prop]}</li>`;
+
+    }
+
+    output += "</ul>";
+
+  }
+ 
+  // 5. for...of loop → List all categories
+
+  output += "<h4 class='font-semibold mt-4'>Book Categories:</h4><ul class='list-disc ml-6'>";
+
+  for (let category of categories) {
+
+    output += `<li>${category}</li>`;
+
+  }
+
+  output += "</ul>";
+ 
+  // 7. break → Stop if user reached max allowed books
+
+  output += "<h4 class='font-semibold mt-4'>Book Borrowing Limit:</h4><ul class='list-disc ml-6'>";
+
+  let count = 0;
+
+  for (let book of borrowedBooks) {
+
+    if (!book.returned) {
+
+      count++;
+
+      output += `<li>${book.title}</li>`;
+
+    }
+
+    if (count >= user.maxBooksAllowed) {
+
+      output += `<li class="text-red-600 font-bold">Reached maximum allowed books (${user.maxBooksAllowed})</li>`;
+
+      break;
+
+    }
+
+  }
+
+  output += "</ul>";
+ 
+  document.getElementById("report").innerHTML = output;
+
+}
+</script>
+ 
+</body>
+</html>
+
+ 
